@@ -220,7 +220,8 @@ dlg:button {
 
         gplStr = gplStr .. table.concat(entryStrArr, '\n')
 
-        local file <const>, err <const> = io.open(filepath, "w")
+        local filePathVerif <const> = AseUtilities.validateFilepath(filepath)
+        local file <const>, err <const> = io.open(filePathVerif, "w")
         if file then
             file:write(gplStr)
             file:close()

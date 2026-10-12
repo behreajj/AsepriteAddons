@@ -458,25 +458,7 @@ dlg:button {
                 return
             end
 
-            local fileTitle <const> = app.fs.fileTitle(exportFilepath)
-            if #fileTitle < 1 then
-                app.alert {
-                    title = "Error",
-                    text = "File title is empty."
-                }
-                return
-            end
-
-            local pathSep = app.fs.pathSeparator
-            pathSep = string.gsub(pathSep, "\\", "\\\\")
-
-            local fileExt <const> = app.fs.fileExtension(exportFilepath)
-            local filePathVerif <const> = app.fs.filePath(exportFilepath)
-                .. pathSep
-                .. Utilities.validateFilename(fileTitle)
-                .. "."
-                .. fileExt
-
+            local filePathVerif <const> = AseUtilities.validateFilepath(exportFilepath)
             local writeFile <const>, writeErr <const> = io.open(filePathVerif, "w")
             if writeErr ~= nil then
                 if writeFile then writeFile:close() end

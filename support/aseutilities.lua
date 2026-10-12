@@ -3908,6 +3908,20 @@ function AseUtilities.upscaleImageForExport(source, wScale, hScale)
     return target
 end
 
+---Validates the file title portion of a complete path, then
+---rejoins the validated title to the remainder. Does not validate
+---that a path exists in the first place.
+---@param path string
+---@return string
+function AseUtilities.validateFilepath(path)
+    local fileSys <const> = app.fs
+    return fileSys.joinPath(
+            fileSys.filePath(path),
+            Utilities.validateFilename(fileSys.fileTitle(path)))
+        .. "."
+        .. fileSys.fileExtension(path)
+end
+
 ---Converts a Vec2 to an Aseprite Point.
 ---@param v Vec2 vector
 ---@return Point

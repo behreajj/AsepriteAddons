@@ -367,8 +367,7 @@ dlg:button {
             return
         end
 
-        local fileExt <const> = app.fs.fileExtension(filepath)
-        if string.lower(fileExt) ~= "brush" then
+        if string.lower(app.fs.fileExtension(filepath)) ~= "brush" then
             app.alert {
                 title = "Error",
                 text = "Extension is not \"brush\"."
@@ -421,8 +420,7 @@ dlg:button {
             return
         end
 
-        local fileExt <const> = app.fs.fileExtension(filepath)
-        if string.lower(fileExt) ~= "brush" then
+        if string.lower(app.fs.fileExtension(filepath)) ~= "brush" then
             app.alert {
                 title = "Error",
                 text = "Extension is not \"brush\"."
@@ -692,32 +690,13 @@ dlg:button {
             return
         end
 
-        local fileExt <const> = app.fs.fileExtension(filepath)
-        if string.lower(fileExt) ~= "brush" then
+        if string.lower(app.fs.fileExtension(filepath)) ~= "brush" then
             app.alert {
                 title = "Error",
                 text = "Extension is not \"brush\"."
             }
             return
         end
-
-        local fileTitle <const> = app.fs.fileTitle(filepath)
-        if #fileTitle < 1 then
-            app.alert {
-                title = "Error",
-                text = "File title is empty."
-            }
-            return
-        end
-
-        local pathSep = app.fs.pathSeparator
-        pathSep = string.gsub(pathSep, "\\", "\\\\")
-
-        local filePathVerif <const> = app.fs.filePath(filepath)
-            .. pathSep
-            .. Utilities.validateFilename(fileTitle)
-            .. "."
-            .. fileExt
 
         -- Cache commonly used functions.
         local floor <const> = math.floor
@@ -1215,6 +1194,7 @@ dlg:button {
             brushImageStr,               -- variable, 128 offset
         })
 
+        local filePathVerif <const> = AseUtilities.validateFilepath(filepath)
         local binFile <const>, err <const> = io.open(filePathVerif, "wb")
         if err ~= nil then
             if binFile then binFile:close() end
