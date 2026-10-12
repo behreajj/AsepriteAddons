@@ -218,10 +218,11 @@ dlg:button {
 
         -- Cache functions to local when used in loop.
         local strbyte <const> = string.byte
+        local strchar <const> = string.char
         local strgmatch <const> = string.gmatch
         local strlower <const> = string.lower
-        local strsub <const> = string.sub
         local strmatch <const> = string.match
+        local strsub <const> = string.sub
         local strpack <const> = string.pack
         local strunpack <const> = string.unpack
 
@@ -419,6 +420,10 @@ dlg:button {
         local keepIndices <const> = args.keepIndices --[[@as boolean]]
         local keepIdcsVerif <const> = keepIndices
             and not (useNew or (not activeSprite))
+        local preferredColorMode <const> = app.preferences.new_file.color_mode
+        local useIndexed <const> = preferredColorMode == ColorMode.INDEXED
+            and #colors <= 256
+
         local profileFlag = false
         if useNew or (not activeSprite) then
             -- Try to base sprite width on columns in GPL file. If not,
@@ -435,13 +440,34 @@ dlg:button {
             ---@type string[]
             local byteArr <const> = {}
             local areaSprite <const> = wSprite * hSprite
-            local i = 0
-            while i < areaSprite do
-                i = i + 1
-                byteArr[i] = strpack("<I4", colors[i] or 0)
+
+            if useIndexed then
+                -- TODO: Refine this to make this more efficient.
+                local minLen <const> = math.min(areaSprite, #colors)
+                local maxLen <const> = math.max(areaSprite, #colors)
+
+                local alphaIndex <const> = 0
+                local i = 0
+                while i < maxLen do
+                    byteArr[1 + i] = strchar(alphaIndex)
+                    i = i + 1
+                end
+
+                local j = 0
+                while j < minLen do
+                    byteArr[1 + j] = strchar(j)
+                    j = j + 1
+                end
+            else
+                local i = 0
+                while i < areaSprite do
+                    i = i + 1
+                    byteArr[i] = strpack("<I4", colors[i] or 0)
+                end
             end
 
-            local spec <const> = AseUtilities.createSpec(wSprite, hSprite)
+            local spec <const> = AseUtilities.createSpec(wSprite, hSprite,
+                useIndexed and ColorMode.INDEXED or ColorMode.RGB, nil, 0)
             local image <const> = Image(spec)
             image.bytes = table.concat(byteArr)
 
@@ -462,8 +488,8 @@ dlg:button {
         -- have clear black at different index.
         local oldMode <const> = activeSprite.colorMode
 
-        if keepIdcsVerif then
-            AseUtilities.setPalette(colors, activeSprite, palIdx, true)
+        if keepIdcsVerif or useIndexed then
+            AseUtilities.setPalette(colors, activeSprite, palIdx, keepIdcsVerif)
         else
             AseUtilities.changePixelFormat(ColorMode.RGB)
             AseUtilities.setPalette(colors, activeSprite, palIdx)
