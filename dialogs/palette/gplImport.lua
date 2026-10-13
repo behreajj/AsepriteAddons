@@ -371,6 +371,9 @@ dlg:button {
         local activeSprite <const> = app.site.sprite
         local createSprite <const> = useNew or (not activeSprite)
         if createSprite then
+            -- Preferring indexed color mode in some cases is a response
+            -- to Quake, Doom palettes containing duplicates. See
+            -- https://community.aseprite.org/t/palette-duplicates-get-automatically-removed-in-indexed-mode/27991/
             local preferredColorMode <const> = app.preferences.new_file.color_mode
             local useIndexed <const> = preferredColorMode == ColorMode.INDEXED
                 and #colors <= 256
