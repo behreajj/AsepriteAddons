@@ -17,15 +17,11 @@ if app.preferences then
     end
 end
 
-local paletteModes <const> = { "APPEND", "REPLACE" }
-
 local defaults <const> = {
     uniquesOnly = false,
-    keepIndices = false,
     prependMask = true,
     useNew = false,
     paletteIndex = 1,
-    paletteMode = "REPLACE"
 }
 
 local dlg <const> = Dialog { title = "GPL PAL Import" }
@@ -50,9 +46,7 @@ dlg:check {
     onclick = function()
         local args <const> = dlg.data
         local useNew <const> = args.useNew --[[@as boolean]]
-        dlg:modify { id = "keepIndices", visible = not useNew }
         dlg:modify { id = "paletteIndex", visible = not useNew }
-        dlg:modify { id = "paletteMode", visible = not useNew }
     end
 }
 
@@ -73,28 +67,6 @@ dlg:check {
     label = "Mask:",
     text = "Prepend",
     selected = defaults.prependMask,
-    hexpand = false,
-}
-
-dlg:newrow { always = false }
-
-dlg:check {
-    id = "keepIndices",
-    label = "Indices:",
-    text = "&Keep",
-    selected = defaults.keepIndices,
-    visible = not defaults.useNew,
-    hexpand = false,
-}
-
-dlg:newrow { always = false }
-
-dlg:combobox {
-    id = "paletteMode",
-    label = "Mode:",
-    option = defaults.paletteMode,
-    options = paletteModes,
-    visible = not defaults.useNew,
     hexpand = false,
 }
 
@@ -152,8 +124,14 @@ dlg:button {
     text = "&OK",
     focus = false,
     onclick = function()
+        -- Unpack arguments.
         local args <const> = dlg.data
         local filepath <const> = args.filepath --[[@as string]]
+        local uniquesOnly <const> = args.uniquesOnly --[[@as boolean]]
+        local prependMask <const> = args.prependMask --[[@as boolean]]
+        local useNew <const> = args.useNew --[[@as boolean]]
+        local palIdx <const> = args.paletteIndex
+            or defaults.paletteIndex --[[@as integer]]
 
         if (not filepath)
             or (#filepath < 1)
@@ -193,28 +171,6 @@ dlg:button {
         -- See https://github.com/aseprite/aseprite/issues/5673 .
         local lenColors = 0
         local columns = 0
-
-        local palIdx <const> = args.paletteIndex
-            or defaults.paletteIndex --[[@as integer]]
-        local paletteMode <const> = args.paletteMode
-            or defaults.paletteMode --[[@as string]]
-        local activeSprite = app.site.sprite
-        if paletteMode == "APPEND" then
-            if activeSprite then
-                local rgbColorMode <const> = ColorMode.RGB
-                local aseToHex <const> = AseUtilities.aseColorToHex
-                local palette <const> = AseUtilities.getPalette(
-                    palIdx, activeSprite.palettes)
-                local lenPalette <const> = #palette
-                local i = 0
-                while i < lenPalette do
-                    local aseColor <const> = palette:getColor(i)
-                    lenColors = lenColors + 1
-                    colors[lenColors] = aseToHex(aseColor, rgbColorMode)
-                    i = i + 1
-                end
-            end
-        end
 
         -- Cache functions to local when used in loop.
         local strbyte <const> = string.byte
@@ -402,61 +358,51 @@ dlg:button {
             asciiFile:close()
         end
 
-        local uniquesOnly <const> = args.uniquesOnly --[[@as boolean]]
         if uniquesOnly then
             local uniques <const>, _ <const> = Utilities.uniqueColors(
                 colors, true)
             colors = uniques
         end
 
-        local prependMask <const> = args.prependMask --[[@as boolean]]
         if prependMask then
             Utilities.prependMask(colors)
         end
 
-        -- If no sprite exists, then create a new
-        -- sprite and place palette swatches in it.
-        local useNew <const> = args.useNew --[[@as boolean]]
-        local keepIndices <const> = args.keepIndices --[[@as boolean]]
-        local keepIdcsVerif <const> = keepIndices
-            and not (useNew or (not activeSprite))
-        local preferredColorMode <const> = app.preferences.new_file.color_mode
-        local useIndexed <const> = preferredColorMode == ColorMode.INDEXED
-            and #colors <= 256
+        local activeSprite <const> = app.site.sprite
+        local createSprite <const> = useNew or (not activeSprite)
+        if createSprite then
+            local preferredColorMode <const> = app.preferences.new_file.color_mode
+            local useIndexed <const> = preferredColorMode == ColorMode.INDEXED
+                and #colors <= 256
 
-        local profileFlag = false
-        if useNew or (not activeSprite) then
             -- Try to base sprite width on columns in GPL file. If not,
             -- find square root of colors length.
+            lenColors = #colors
             local wSprite = columns
             if columns < 1 then
                 wSprite = math.max(8,
                     math.ceil(math.sqrt(math.max(
-                        1, #colors))))
+                        1, lenColors))))
             end
             local hSprite <const> = math.max(1,
-                math.ceil(#colors / wSprite))
+                math.ceil(lenColors / wSprite))
 
             ---@type string[]
             local byteArr <const> = {}
             local areaSprite <const> = wSprite * hSprite
 
+            local alphaIndex <const> = 0
             if useIndexed then
-                -- TODO: Refine this to make this more efficient.
-                local minLen <const> = math.min(areaSprite, #colors)
-                local maxLen <const> = math.max(areaSprite, #colors)
-
-                local alphaIndex <const> = 0
-                local i = 0
-                while i < maxLen do
-                    byteArr[1 + i] = strchar(alphaIndex)
-                    i = i + 1
+                local j = 0
+                while j < lenColors do
+                    j = j + 1
+                    byteArr[j] = strchar(j - 1)
                 end
 
-                local j = 0
-                while j < minLen do
-                    byteArr[1 + j] = strchar(j)
+                local alphaChar <const> = strchar(alphaIndex)
+                while j < areaSprite do
                     j = j + 1
+                    byteArr[j] = alphaChar
                 end
             else
                 local i = 0
@@ -467,45 +413,34 @@ dlg:button {
             end
 
             local spec <const> = AseUtilities.createSpec(wSprite, hSprite,
-                useIndexed and ColorMode.INDEXED or ColorMode.RGB, nil, 0)
+                useIndexed
+                and ColorMode.INDEXED
+                or ColorMode.RGB,
+                ColorSpace { sRGB = true },
+                alphaIndex)
             local image <const> = Image(spec)
             image.bytes = table.concat(byteArr)
 
-            activeSprite = AseUtilities.createSprite(spec, "Palette", false)
-            local layer <const> = activeSprite.layers[1]
+            local createdSprite <const> = AseUtilities.createSprite(
+                spec, "Palette", false)
+            AseUtilities.setPalette(colors, createdSprite, palIdx)
+
+            local layer <const> = createdSprite.layers[1]
             local cel <const> = layer.cels[1]
             cel.image = image
             app.tool = "hand"
             app.command.FitScreen()
-        else
-            local profile <const> = activeSprite.colorSpace
-            profileFlag = profile ~= ColorSpace { sRGB = true }
-                and profile ~= ColorSpace()
-        end
-
-        -- No point in preserving old transparent color index if sprite is in
-        -- indexed color mode. The new palette may be shorter than the old, or
-        -- have clear black at different index.
-        local oldMode <const> = activeSprite.colorMode
-
-        if keepIdcsVerif or useIndexed then
-            AseUtilities.setPalette(colors, activeSprite, palIdx, keepIdcsVerif)
-        else
+        elseif activeSprite then
+            -- No point in preserving old transparent color index if sprite is in
+            -- indexed color mode. The new palette may be shorter than the old, or
+            -- have clear black at different index.
+            local oldMode <const> = activeSprite.colorMode
             AseUtilities.changePixelFormat(ColorMode.RGB)
             AseUtilities.setPalette(colors, activeSprite, palIdx)
             AseUtilities.changePixelFormat(oldMode)
         end
-        app.refresh()
 
-        if profileFlag then
-            app.alert {
-                title = "Warning",
-                text = {
-                    "Palette may not appear as intended.",
-                    "Sprite uses a custom color profile."
-                }
-            }
-        end
+        app.refresh()
     end
 }
 
