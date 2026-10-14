@@ -18,9 +18,10 @@ if app.preferences then
 end
 
 local defaults <const> = {
+    useNew = false,
     uniquesOnly = false,
     prependMask = true,
-    useNew = false,
+    keepIndices = false,
     paletteIndex = 1,
 }
 
@@ -46,6 +47,7 @@ dlg:check {
     onclick = function()
         local args <const> = dlg.data
         local useNew <const> = args.useNew --[[@as boolean]]
+        dlg:modify { id = "keepIndices", visible = not useNew }
         dlg:modify { id = "paletteIndex", visible = not useNew }
     end
 }
@@ -67,6 +69,17 @@ dlg:check {
     label = "Mask:",
     text = "Prepend",
     selected = defaults.prependMask,
+    hexpand = false,
+}
+
+dlg:newrow { always = false }
+
+dlg:check {
+    id = "keepIndices",
+    label = "Indices:",
+    text = "&Keep",
+    selected = defaults.keepIndices,
+    visible = not defaults.useNew,
     hexpand = false,
 }
 
@@ -127,9 +140,10 @@ dlg:button {
         -- Unpack arguments.
         local args <const> = dlg.data
         local filepath <const> = args.filepath --[[@as string]]
+        local useNew <const> = args.useNew --[[@as boolean]]
         local uniquesOnly <const> = args.uniquesOnly --[[@as boolean]]
         local prependMask <const> = args.prependMask --[[@as boolean]]
-        local useNew <const> = args.useNew --[[@as boolean]]
+        local keepIndices <const> = args.keepIndices --[[@as boolean]]
         local palIdx <const> = args.paletteIndex
             or defaults.paletteIndex --[[@as integer]]
 
@@ -160,7 +174,7 @@ dlg:button {
         ---@type integer[]
         local colors = {}
 
-        -- TODO: An invalid gpl file can generate zero colors. Aseprite
+        -- An invalid gpl file can generate zero colors. Aseprite
         -- allows sprites to have zero length palettes. It's not a major
         -- problem here because AseUtilities setPalette has an else case
         -- for zero length arrays. Ideally though, this script would
@@ -379,7 +393,8 @@ dlg:button {
                 and #colors <= 256
 
             -- Try to base sprite width on columns in GPL file. If not,
-            -- find square root of colors length.
+            -- find square root of colors length. Colors length needs to
+            -- be updated due to prepend mask and remove duplicates.
             lenColors = #colors
             local wSprite = columns
             if columns < 1 then
@@ -424,6 +439,8 @@ dlg:button {
             local image <const> = Image(spec)
             image.bytes = table.concat(byteArr)
 
+            app.tool = "hand"
+
             local createdSprite <const> = AseUtilities.createSprite(
                 spec, "Palette", false)
             AseUtilities.setPalette(colors, createdSprite, palIdx)
@@ -431,17 +448,21 @@ dlg:button {
             local layer <const> = createdSprite.layers[1]
             local cel <const> = layer.cels[1]
             cel.image = image
-            app.tool = "hand"
+
             app.command.FitScreen()
         elseif activeSprite then
-            -- No point in preserving old transparent color index if sprite is in
-            -- indexed color mode. The new palette may be shorter than the old, or
-            -- have clear black at different index.
-            local oldMode <const> = activeSprite.colorMode
-            AseUtilities.changePixelFormat(ColorMode.RGB)
-            AseUtilities.setPalette(colors, activeSprite, palIdx)
-            AseUtilities.changePixelFormat(oldMode)
-        end
+            if keepIndices then
+                AseUtilities.setPalette(colors, activeSprite, palIdx, true)
+            else
+                -- No point in preserving old transparent color index if sprite is in
+                -- indexed color mode. The new palette may be shorter than the old, or
+                -- have clear black at different index.
+                local oldMode <const> = activeSprite.colorMode
+                AseUtilities.changePixelFormat(ColorMode.RGB)
+                AseUtilities.setPalette(colors, activeSprite, palIdx)
+                AseUtilities.changePixelFormat(oldMode)
+            end -- End keep indices.
+        end     -- End active sprite or create new sprite.
 
         app.refresh()
     end
