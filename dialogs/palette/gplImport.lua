@@ -451,17 +451,25 @@ dlg:button {
 
             app.command.FitScreen()
         elseif activeSprite then
-            if keepIndices then
-                AseUtilities.setPalette(colors, activeSprite, palIdx, true)
+            local oldMode <const> = activeSprite.colorMode
+            if oldMode == ColorMode.RGB then
+                AseUtilities.setPalette(colors, activeSprite, palIdx, keepIndices)
+            elseif oldMode == ColorMode.GRAY then
+                AseUtilities.setPalette(colors, activeSprite, palIdx, keepIndices)
+            elseif oldMode == ColorMode.INDEXED then
+                if keepIndices then
+                    AseUtilities.setPalette(colors, activeSprite, palIdx, true)
+                else
+                    -- No point in preserving old transparent color index if
+                    -- sprite is in indexed color mode. The new palette may be
+                    -- shorter, or have clear black at different index.
+                    AseUtilities.changePixelFormat(ColorMode.RGB)
+                    AseUtilities.setPalette(colors, activeSprite, palIdx, false)
+                    AseUtilities.changePixelFormat(oldMode)
+                end
             else
-                -- No point in preserving old transparent color index if sprite is in
-                -- indexed color mode. The new palette may be shorter than the old, or
-                -- have clear black at different index.
-                local oldMode <const> = activeSprite.colorMode
-                AseUtilities.changePixelFormat(ColorMode.RGB)
-                AseUtilities.setPalette(colors, activeSprite, palIdx)
-                AseUtilities.changePixelFormat(oldMode)
-            end -- End keep indices.
+                AseUtilities.setPalette(colors, activeSprite, palIdx, keepIndices)
+            end -- End color mode block.
         end     -- End active sprite or create new sprite.
 
         app.refresh()
