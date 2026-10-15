@@ -447,7 +447,10 @@ dlg:button {
 
             local layer <const> = createdSprite.layers[1]
             local cel <const> = layer.cels[1]
-            cel.image = image
+
+            app.transaction("Map Palette", function()
+                cel.image = image
+            end)
 
             app.command.FitScreen()
         elseif activeSprite then
