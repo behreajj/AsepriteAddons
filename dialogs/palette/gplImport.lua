@@ -185,6 +185,7 @@ dlg:button {
         -- See https://github.com/aseprite/aseprite/issues/5673 .
         local lenColors = 0
         local columns = 0
+        local namePalette = "Palette"
 
         -- Cache functions to local when used in loop.
         local strbyte <const> = string.byte
@@ -295,6 +296,7 @@ dlg:button {
             local nameFound = 0
             local jascPalClrCountFound = 0
             local aseAlphaFound = 0
+
             ---@type string[]
             local comments <const> = {}
 
@@ -313,6 +315,8 @@ dlg:button {
                     palMagicFound = lineCount
                 elseif strsub(lc, 1, 4) == "name" then
                     nameFound = lineCount
+                    namePalette = Utilities.validateFilename(strmatch(
+                        line, ":(.*)"))
                 elseif strsub(lc, 1, 7) == "columns" then
                     local colStr <const> = strmatch(lc, ":(.*)")
                     local colDraft <const> = tonumber(colStr, 10)
@@ -442,7 +446,7 @@ dlg:button {
             app.tool = "hand"
 
             local createdSprite <const> = AseUtilities.createSprite(
-                spec, "Palette", false)
+                spec, namePalette, false)
             AseUtilities.setPalette(colors, createdSprite, palIdx)
 
             local layer <const> = createdSprite.layers[1]
