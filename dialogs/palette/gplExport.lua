@@ -3,6 +3,7 @@ dofile("../../support/aseutilities.lua")
 local defaults <const> = {
     palName = "Palette",
     columns = 0,
+    maxColumns = 32,
     attribName = "Anonymous",
     attribUrl = "https://lospec.com/palette-list",
     useAseGpl = false,
@@ -24,7 +25,7 @@ dlg:slider {
     id = "columns",
     label = "Columns:",
     min = 0,
-    max = 16,
+    max = defaults.maxColumns,
     value = defaults.columns
 }
 
