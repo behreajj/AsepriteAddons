@@ -132,8 +132,7 @@ dlg:button {
             "GIMP Palette\nName: %s\nColumns: %d\n",
             palName, columns)
 
-        -- https://github.com/aseprite/aseprite/
-        -- blob/main/docs/gpl-palette-extension.md
+        -- https://github.com/aseprite/aseprite/blob/main/docs/gpl-palette-extension.md
         if useAseGpl then
             gplStr = gplStr .. "Channels: RGBA\n"
         end
