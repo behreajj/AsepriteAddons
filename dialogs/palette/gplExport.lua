@@ -123,7 +123,7 @@ dlg:button {
         -- Attrib name and URL are comments, and will
         -- be omitted if they have no length.
         if #palName < 1 then palName = "Palette" end
-        palName = string.sub(palName, 1, 64)
+        palName = string.sub(Utilities.validateFilename(palName), 1, 64)
         attribName = string.sub(attribName, 1, 64)
         attribUrl = string.sub(attribUrl, 1, 96)
 

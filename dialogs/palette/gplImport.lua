@@ -196,6 +196,7 @@ dlg:button {
         local strsub <const> = string.sub
         local strpack <const> = string.pack
         local strunpack <const> = string.unpack
+        local valFileName <const> = Utilities.validateFilename
 
         local isValidRiff = false
         if extIsPal then
@@ -315,7 +316,7 @@ dlg:button {
                     palMagicFound = lineCount
                 elseif strsub(lc, 1, 4) == "name" then
                     nameFound = lineCount
-                    namePalette = Utilities.validateFilename(strmatch(
+                    namePalette = valFileName(strmatch(
                         line, ":(.*)"))
                 elseif strsub(lc, 1, 7) == "columns" then
                     local colStr <const> = strmatch(lc, ":(.*)")
