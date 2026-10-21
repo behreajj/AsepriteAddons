@@ -281,7 +281,7 @@ end
 ---replaces zero alpha colors with clear black, regardless of RGB
 ---channel values.
 ---
----Returns a tuple of tables. For the active prest, the first table is
+---Returns a tuple of tables. For the active preset, the first table is
 ---an array of hexadecimal integers according to the sprite color
 ---profile. The second is a copy of the first converted to sRGB.
 ---@param palType string enumeration
