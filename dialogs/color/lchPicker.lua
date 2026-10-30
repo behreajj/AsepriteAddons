@@ -391,18 +391,15 @@ dlg:canvas {
         local button <const> = event.button
         local leftPressed <const> = button == MouseButton.LEFT
         local rightPressed <const> = button == MouseButton.RIGHT
-        local ctrlKey <const> = event.ctrlKey
 
         -- TODO: It'd be nice to append to palette directly, both
         -- here and for harmony swatches. However, space bar cannot
         -- be used, since it opens combo box widget menus and
         -- adds superfluous spaces to text entry widgets.
-        if leftPressed and (not ctrlKey) then
-            assignFore()
-        end
-
-        if rightPressed or (leftPressed and ctrlKey) then
+        if rightPressed then
             assignBack()
+        elseif leftPressed then
+            assignFore()
         end
     end
 }
@@ -650,8 +647,7 @@ dlg:canvas {
         local h <const> = active.h
         local a <const> = active.a
 
-        local srgb = defaults.lchTosRgb(l, c, h, a)
-        srgb = Rgb.clamp01(srgb)
+        local srgb <const> = Rgb.clamp01(defaults.lchTosRgb(l, c, h, a))
         local rTrg <const> = srgb.r
         local gTrg <const> = srgb.g
         local bTrg <const> = srgb.b
@@ -909,6 +905,8 @@ dlg:canvas {
         end
     end,
     onmouseup = function(event)
+        -- TODO: Make this a separately defined function?
+
         local fac <const> = event.x / (active.swatchesWidth - 1.0)
         local swatches <const> = active.swatches
         local lenSwatches <const> = #swatches

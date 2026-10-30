@@ -451,8 +451,7 @@ function GradientUtilities.dialogWidgets(dlg, showStyle)
         local eventButton <const> = event.button
         if eventButton == MouseButton.NONE then return end
 
-        if eventButton == MouseButton.RIGHT
-            or (event.ctrlKey and eventButton == MouseButton.LEFT) then
+        if eventButton == MouseButton.RIGHT then
             if grdUtlActive.isDragging == false then
                 if grdUtlActive.idxCurrent ~= -1 then
                     -- Remove the active key.

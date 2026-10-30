@@ -412,14 +412,11 @@ dlg:canvas {
         local button <const> = event.button
         local leftPressed <const> = button == MouseButton.LEFT
         local rightPressed <const> = button == MouseButton.RIGHT
-        local ctrlKey <const> = event.ctrlKey
 
-        if leftPressed and (not ctrlKey) then
-            assignFore()
-        end
-
-        if rightPressed or (leftPressed and ctrlKey) then
+        if rightPressed then
             assignBack()
+        elseif leftPressed then
+            assignFore()
         end
     end
 }
