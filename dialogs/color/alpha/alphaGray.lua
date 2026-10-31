@@ -292,6 +292,7 @@ dlg:button {
                                 end -- Light greater than zero.
                                 trgAbgr32 = l8 << 0x18 | trgBgr24
                             end     -- Non zero alpha.
+                            srcToTrg[srcAbgr32] = trgAbgr32
                         end         -- Dictionary check.
 
                         j = j + 1
