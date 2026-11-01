@@ -229,7 +229,7 @@ dlg:button {
                         yTlUnder = yTlUnder + yTlUnderShift
                         widthUnder = imgUnder.width
                         heightUnder = imgUnder.height
-                    end
+                    end -- End trim cels option.
 
                     local xBrOver <const> = xTlOver + widthOver - 1
                     local yBrOver <const> = yTlOver + heightOver - 1
@@ -286,14 +286,14 @@ dlg:button {
                                             local aUnder <const> = (cUnder.alpha * underCompOpacity) // 255
                                             if aUnder > 0 then
                                                 jTarget = jUnder
-                                            end
-                                        end
-                                    end
-                                end
+                                            end -- End under alpha greater than zero.
+                                        end     -- End under is not alpha index.
+                                    end         -- End over alpha greater than zero.
+                                end             -- End over is not alpha index.
 
                                 i = i + 1
                                 pxTarget[i] = jTarget
-                            end
+                            end -- End indexe pixels loop.
                         elseif isGray then
                             local i = 0
                             while i < lenPxTarget do
@@ -316,15 +316,15 @@ dlg:button {
                                         -- Value is assigned under layer color.
                                         vTarget = pxUnder[1 + iUnder2]
                                         aTarget = (aOver * aUnder) // 255
-                                    end
-                                end
+                                    end -- End under alpha greater than zero.
+                                end     -- End over alpha greater than zero.
 
                                 local i2 <const> = i + i
                                 pxTarget[1 + i2] = vTarget
                                 pxTarget[2 + i2] = aTarget
 
                                 i = i + 1
-                            end
+                            end -- End gray pixels loop.
                         else
                             local i = 0
                             while i < lenPxTarget do
@@ -351,8 +351,8 @@ dlg:button {
                                         gTarget = pxUnder[2 + iUnder4]
                                         bTarget = pxUnder[3 + iUnder4]
                                         aTarget = (aOver * aUnder) // 255
-                                    end
-                                end
+                                    end -- End under alpha greater than zero.
+                                end     -- End over alpha greater than zero.
 
                                 local i4 <const> = i * 4
                                 pxTarget[1 + i4] = rTarget
@@ -361,8 +361,8 @@ dlg:button {
                                 pxTarget[4 + i4] = aTarget
 
                                 i = i + 1
-                            end
-                        end
+                            end -- End RGB pixels loop.
+                        end     -- End color mode block.
 
                         local trgSpec <const> = createSpec(
                             widthTarget, heightTarget,
@@ -376,9 +376,9 @@ dlg:button {
                         activeSprite:newCel(
                             compLayer, frame,
                             trgImage, trgPos)
-                    end
-                end
-            end
+                    end -- End intersection is valid.
+                end     -- End over and under cels exist.
+            end         -- End frames loop.
         end)
 
         AseUtilities.hideSource(activeSprite, underLayer, frames, delUnderStr)
