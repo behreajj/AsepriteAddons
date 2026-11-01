@@ -293,7 +293,7 @@ dlg:button {
 
                                 i = i + 1
                                 pxTarget[i] = jTarget
-                            end -- End indexe pixels loop.
+                            end -- End indexed pixels loop.
                         elseif isGray then
                             local i = 0
                             while i < lenPxTarget do
