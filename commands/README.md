@@ -71,13 +71,13 @@ false, then returns to the first frame after reaching the last.
 
 - `cycleSwatchRight`: If the foreground color has an exact palette match, moves the palette swatch to the right. Does not trigger a palette remap.
 
-- `nextSwatchBack`: Moves the active background color to the next palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile.
+- `nextSwatchBack`: Moves the active background color to the next palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile. Not suitable for use with palettes that contain duplicate swatches.
 
-- `nextSwatchFore`: Moves the active foreground color to the next palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile.
+- `nextSwatchFore`: Moves the active foreground color to the next palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile. Not suitable for use with palettes that contain duplicate swatches.
 
-- `prevSwatchBack`: Moves the active background color to the previous palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile.
+- `prevSwatchBack`: Moves the active background color to the previous palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile. Not suitable for use with palettes that contain duplicate swatches.
 
-- `prevSwatchFore`: Moves the active foreground color to the previous palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile.
+- `prevSwatchFore`: Moves the active foreground color to the previous palette index. If the tile map mode is `TilemapMode.TILES`, then moves the active tile. Not suitable for use with palettes that contain duplicate swatches.
 
 ## Sprites
 

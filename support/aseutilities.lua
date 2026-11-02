@@ -962,6 +962,11 @@ end
 ---Changes the active swatch in the color bar via a step.
 ---If the site is in tile map mode, then changes the active tile,
 ---otherwise changes the palette swatch.
+---
+---Not suitable for use with palettes that contain duplicate
+---swatches, as Aseprite Color's index method will return the
+---first match.
+---@see Color.index
 ---@param step integer step
 ---@param useBack boolean use background
 function AseUtilities.changeActiveSwatch(step, useBack)
