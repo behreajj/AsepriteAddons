@@ -75,7 +75,7 @@ function BoundsLab:__tostring()
     return BoundsLab.toJson(self)
 end
 
----Finds the center of a bounding box. Returns a Lab.
+---Finds the center of a bounding box. Returns a LAB color.
 ---@param b BoundsLab bounds
 ---@return Lab
 ---@nodiscard
@@ -83,10 +83,10 @@ function BoundsLab.center(b)
     return Lab.mix(b.mn, b.mx, 0.5)
 end
 
----Evaluates whether a point is within the bounds, lower bounds inclusive, upper
----bounds exclusive.
+---Evaluates whether a LAB color is within the bounds, lower bounds inclusive,
+---upper bounds exclusive.
 ---@param b BoundsLab bounds
----@param pt Lab point
+---@param pt Lab color
 ---@return boolean
 ---@nodiscard
 function BoundsLab.containsInclExcl(b, pt)
@@ -110,8 +110,8 @@ function BoundsLab.intersectsSphere(bounds, center, radius)
 end
 
 ---Evaluates whether a bounding box intersects a sphere. Internal helper
----function for octrees, as it assumes that the squared-radius has already been
----calculated.
+---function for octrees, as it assumes that the squared-radius has already
+---been calculated.
 ---@param bounds BoundsLab bounds
 ---@param center Lab sphere center
 ---@param rsq number sphere radius, squared
@@ -142,12 +142,12 @@ function BoundsLab.intersectsSphereInternal(bounds, center, rsq)
 end
 
 ---Splits a bounding box into octants according to three factors in the range
----[0.0, 1.0]. The factor on the x axis governs the vertical split. On the y
----axis, the horizontal split. On the z axis, the depth split.
+---[0.0, 1.0]. The factor on the A (x) axis governs the vertical split. On the
+---B (y) axis, the horizontal split. On the L (z) axis, the depth split.
 ---@param bounds BoundsLab bounds
----@param xFac number vertical factor
----@param yFac number horizontal factor
----@param zFac number depth factor
+---@param aFac number vertical factor
+---@param bFac number horizontal factor
+---@param lFac number depth factor
 ---@param bsw BoundsLab back south west octant
 ---@param bse BoundsLab back south east octant
 ---@param bnw BoundsLab back north west octant
@@ -157,14 +157,14 @@ end
 ---@param fnw BoundsLab front north west octant
 ---@param fne BoundsLab front north east octant
 function BoundsLab.splitInternal(
-    bounds, xFac, yFac, zFac,
+    bounds, aFac, bFac, lFac,
     bsw, bse, bnw, bne, fsw, fse, fnw, fne)
     local bMn <const> = bounds.mn
     local bMx <const> = bounds.mx
 
-    local l <const> = (1.0 - zFac) * bMn.l + zFac * bMx.l
-    local a <const> = (1.0 - xFac) * bMn.a + xFac * bMx.a
-    local b <const> = (1.0 - yFac) * bMn.b + yFac * bMx.b
+    local l <const> = (1.0 - lFac) * bMn.l + lFac * bMx.l
+    local a <const> = (1.0 - aFac) * bMn.a + aFac * bMx.a
+    local b <const> = (1.0 - bFac) * bMn.b + bFac * bMx.b
 
     bsw.mn = Lab.new(bMn.l, bMn.a, bMn.b, bMn.alpha)
     bse.mn = Lab.new(bMn.l, a, bMn.b, bMn.alpha)

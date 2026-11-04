@@ -3059,10 +3059,10 @@ function AseUtilities.selectImage(image, xtl, ytl, tileSet, spriteBounds)
                     mask:subtract(pxRect)
                 end
                 i = i + 1
-            end
+            end -- End pixels loop.
         else
             mask = Selection()
-        end
+        end -- End tile set exists.
     else
         mask = Selection(Rectangle(xtl, ytl, wImage, hImage))
         local strbyte <const> = string.byte
@@ -3074,8 +3074,8 @@ function AseUtilities.selectImage(image, xtl, ytl, tileSet, spriteBounds)
                 mask:subtract(pxRect)
             end
             i = i + 1
-        end
-    end
+        end -- End pixels loop.
+    end     -- End color mode is tile map.
 
     if spriteBounds then
         mask:intersect(spriteBounds)
