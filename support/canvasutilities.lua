@@ -1094,11 +1094,7 @@ function CanvasUtilities.spectrum(
             local reticleSize <const> = 4
             local retHalfSize <const> = reticleSize * 0.5
 
-            if lActive > 0.5 then
-                context.color = black
-            else
-                context.color = white
-            end
+            context.color = lActive > 50.0 and black or white
             context:strokeRect(
                 Rectangle(
                     math.floor(hActive / xToHue - retHalfSize),
@@ -1111,11 +1107,7 @@ function CanvasUtilities.spectrum(
                     math.floor(spectrumHeight + chrBarHeight * 0.5 - retHalfSize),
                     reticleSize, reticleSize))
 
-            if aActive > 0.5 then
-                context.color = black
-            else
-                context.color = white
-            end
+            context.color = aActive > 0.5 and black or white
             context:strokeRect(
                 Rectangle(
                     math.floor(aActive / xToAlph01 - retHalfSize),
