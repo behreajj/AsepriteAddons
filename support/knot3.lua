@@ -15,9 +15,9 @@ setmetatable(Knot3, {
 
 ---Constructs a new Bezier knot from a coordinate, fore handle and rear handle.
 ---All are Vec3s passed by reference.
----@param co table coordinate
----@param fh table fore handle
----@param rh table rear handle
+---@param co Vec3 coordinate
+---@param fh Vec3 fore handle
+---@param rh Vec3 rear handle
 ---@return Knot3
 ---@nodiscard
 function Knot3.new(co, fh, rh)
