@@ -729,6 +729,8 @@ dlg:button {
             return
         end
 
+        -- When this script was originally made, userdata lua type
+        -- did not work, so tables are used in many cases.
         local assignment = nil
         if dataType == "BOOLEAN" then
             assignment = args.boolValue --[[@as boolean]]
@@ -747,28 +749,55 @@ dlg:button {
         elseif dataType == "NIL" then
             assignment = nil
         elseif dataType == "POINT" then
-            -- When this script was originally made, userdata lua type
-            -- did not work.
             assignment = {
                 x = args.ptxValue --[[@as integer]],
                 y = args.ptyValue --[[@as integer]]
             }
         elseif dataType == "RECTANGLE" then
-            assignment = {
-                topLeft = {
-                    x = args.ptxValue --[[@as integer]],
-                    y = args.ptyValue --[[@as integer]]
-                },
-                size = {
-                    x = args.szwValue --[[@as integer]],
-                    y = args.szhValue --[[@as integer]]
+            local x = args.ptxValue --[[@as integer]]
+            local y = args.ptyValue --[[@as integer]]
+            local w = args.szwValue --[[@as integer]]
+            local h = args.szhValue --[[@as integer]]
+
+            if w <= 0 or h <= 0 then
+                local response <const> = app.alert {
+                    text = {
+                        "Dimensions may be invalid.",
+                        "Assign absolute minimum value?"
+                    },
+                    buttons = { "&YES", "&NO" }
                 }
+
+                if response == 1 then
+                    w = math.max(1, math.abs(w))
+                    h = math.max(1, math.abs(h))
+                end
+            end
+
+            assignment = {
+                topLeft = { x = x, y = y },
+                size = { x = w, y = h }
             }
         elseif dataType == "SIZE" then
-            assignment = {
-                x = args.szwValue --[[@as integer]],
-                y = args.szhValue --[[@as integer]]
-            }
+            local w = args.szwValue --[[@as integer]]
+            local h = args.szhValue --[[@as integer]]
+
+            if w <= 0 or h <= 0 then
+                local response <const> = app.alert {
+                    text = {
+                        "Dimensions may be invalid.",
+                        "Assign absolute minimum value?"
+                    },
+                    buttons = { "&YES", "&NO" }
+                }
+
+                if response == 1 then
+                    w = math.max(1, math.abs(w))
+                    h = math.max(1, math.abs(h))
+                end
+            end
+
+            assignment = { x = w, y = h }
         elseif dataType == "STRING" then
             assignment = args.stringValue --[[@as string]]
         elseif dataType == "UUID" then
