@@ -105,9 +105,9 @@ dlg:button {
             or defaults.continuityOp --[[@as string]]
 
         -- Yes is 1, no is 2.
-        local confirm = 1
+        local response = 1
         if formerColorSpace == newColorSpace then
-            confirm = app.alert {
+            response = app.alert {
                 title = "Warning",
                 text = {
                     "The sprite already uses this color profile.",
@@ -117,7 +117,7 @@ dlg:button {
             }
         end
 
-        if confirm and confirm == 1 then
+        if response and response == 1 then
             app.transaction("Set Color Profile", function()
                 if continuity == "VISUAL" then
                     activeSprite:convertColorSpace(newColorSpace)

@@ -711,9 +711,9 @@ dlg:button {
 
         local propNameVerif <const> = Utilities.validateFilename(propName)
         local propNameWarn <const> = propNameVerif ~= propName
-        local confirm = 1
+        local response = 1
         if propNameWarn then
-            confirm = app.alert {
+            response = app.alert {
                 title = "Warning",
                 text = {
                     string.format(
@@ -725,7 +725,7 @@ dlg:button {
             }
         end
 
-        if (not confirm) or confirm == 2 then
+        if (not response) or response == 2 then
             return
         end
 
@@ -966,9 +966,9 @@ dlgRename:button {
 
         local toPropNameVerif <const> = Utilities.validateFilename(toPropName)
         local propNameWarn <const> = toPropNameVerif ~= toPropName
-        local confirm = 1
+        local response = 1
         if propNameWarn then
-            confirm = app.alert {
+            response = app.alert {
                 title = "Warning",
                 text = {
                     string.format(
@@ -980,7 +980,7 @@ dlgRename:button {
             }
         end
 
-        if (not confirm) or confirm == 2 then
+        if (not response) or response == 2 then
             return
         end
 
