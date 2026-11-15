@@ -653,6 +653,8 @@ dlg:button {
                 dlg:modify { id = "szwValue", visible = true }
                 dlg:modify { id = "szhValue", visible = true }
 
+                -- Should getting a Rect perform validation on dimensions that
+                -- are less than or equal to zero? Set and get should match.
                 dlg:modify { id = "ptxValue", text = string.format("%d", query.x) }
                 dlg:modify { id = "ptyValue", text = string.format("%d", query.y) }
                 dlg:modify { id = "szwValue", text = string.format("%d", query.width) }
@@ -663,6 +665,8 @@ dlg:button {
                 dlg:modify { id = "szwValue", visible = true }
                 dlg:modify { id = "szhValue", visible = true }
 
+                -- Should getting a Size perform validation on dimensions that
+                -- are less than or equal to zero? Set and get should match.
                 dlg:modify { id = "szwValue", text = string.format("%d", query.width) }
                 dlg:modify { id = "szhValue", text = string.format("%d", query.height) }
             elseif queryName == "Uuid" then
@@ -754,48 +758,48 @@ dlg:button {
                 y = args.ptyValue --[[@as integer]]
             }
         elseif dataType == "RECTANGLE" then
-            local x = args.ptxValue --[[@as integer]]
-            local y = args.ptyValue --[[@as integer]]
-            local w = args.szwValue --[[@as integer]]
-            local h = args.szhValue --[[@as integer]]
+            local x <const> = args.ptxValue --[[@as integer]]
+            local y <const> = args.ptyValue --[[@as integer]]
+            local w <const> = args.szwValue --[[@as integer]]
+            local h <const> = args.szhValue --[[@as integer]]
 
-            if w <= 0 or h <= 0 then
-                local response <const> = app.alert {
-                    text = {
-                        "Dimensions may be invalid.",
-                        "Assign absolute minimum value?"
-                    },
-                    buttons = { "&YES", "&NO" }
-                }
+            -- if w <= 0 or h <= 0 then
+            --     local response <const> = app.alert {
+            --         text = {
+            --             "Dimensions may be invalid.",
+            --             "Assign absolute minimum value?"
+            --         },
+            --         buttons = { "&YES", "&NO" }
+            --     }
 
-                if response == 1 then
-                    w = math.max(1, math.abs(w))
-                    h = math.max(1, math.abs(h))
-                end
-            end
+            --     if response == 1 then
+            --         w = math.max(1, math.abs(w))
+            --         h = math.max(1, math.abs(h))
+            --     end
+            -- end
 
             assignment = {
                 topLeft = { x = x, y = y },
                 size = { x = w, y = h }
             }
         elseif dataType == "SIZE" then
-            local w = args.szwValue --[[@as integer]]
-            local h = args.szhValue --[[@as integer]]
+            local w <const> = args.szwValue --[[@as integer]]
+            local h <const> = args.szhValue --[[@as integer]]
 
-            if w <= 0 or h <= 0 then
-                local response <const> = app.alert {
-                    text = {
-                        "Dimensions may be invalid.",
-                        "Assign absolute minimum value?"
-                    },
-                    buttons = { "&YES", "&NO" }
-                }
+            -- if w <= 0 or h <= 0 then
+            --     local response <const> = app.alert {
+            --         text = {
+            --             "Dimensions may be invalid.",
+            --             "Assign absolute minimum value?"
+            --         },
+            --         buttons = { "&YES", "&NO" }
+            --     }
 
-                if response == 1 then
-                    w = math.max(1, math.abs(w))
-                    h = math.max(1, math.abs(h))
-                end
-            end
+            --     if response == 1 then
+            --         w = math.max(1, math.abs(w))
+            --         h = math.max(1, math.abs(h))
+            --     end
+            -- end
 
             assignment = { x = w, y = h }
         elseif dataType == "STRING" then
