@@ -164,11 +164,11 @@ function GradientUtilities.clearGradient(gr)
                 origKeys[1] = ClrKey.new(0.0, fgClr)
                 origKeys[2] = ClrKey.new(1.0, bgClr)
             end
-        end
+        end -- End fewer than two keys.
     else
         origKeys[1] = ClrKey.new(0.0, Rgb.new(0.0, 0.0, 0.0, 1.0))
         origKeys[2] = ClrKey.new(1.0, Rgb.new(1.0, 1.0, 1.0, 1.0))
-    end
+    end -- End sprite exists.
 
     gr:setKeys(origKeys)
     return gr
@@ -220,7 +220,7 @@ function GradientUtilities.dialogWidgets(dlg, showStyle)
             end
         end
 
-        -- If you wanted to set the checkers to the document preferenes,
+        -- If you wanted to set the checkers to the document preferences,
         -- it could be done here.
     end
 
@@ -901,7 +901,7 @@ function GradientUtilities.imageToMatrix(image)
         end
     else
         return Utilities.BAYER_MATRICES[2], 4, 4
-    end
+    end -- End color mode check.
 
     return matrix, width, height
 end
