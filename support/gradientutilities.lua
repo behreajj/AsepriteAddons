@@ -906,7 +906,7 @@ function GradientUtilities.imageToMatrix(image)
     return matrix, width, height
 end
 
----Finds the appropriate easing function in HSL or HSV given a preset.
+---Finds the appropriate easing function in LCH given a preset.
 ---@param preset string hue preset
 ---@return fun(o: number, d: number, t: number): number
 ---@nodiscard
