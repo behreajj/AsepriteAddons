@@ -633,7 +633,7 @@ dlg:button {
                     text = JsonUtilities.propsToJson(query,
                         uuidPreset, uuidIndex)
                 }
-            end
+            end -- End user requested data type.
         elseif typeQuery == "userdata" then
             local queryName <const> = query.__name
                 or getmetatable(query)["__name"] --[[@as string]]
@@ -683,7 +683,7 @@ dlg:button {
                     text = "Unsupported data type."
                 }
                 return
-            end -- Check name property.
+            end -- End name of user data.
         else
             dlg:modify { id = "dataType", option = "NIL" }
             app.alert {
@@ -691,7 +691,7 @@ dlg:button {
                 text = "Unsupported data type."
             }
             return
-        end
+        end -- End data type of property.
     end
 }
 
