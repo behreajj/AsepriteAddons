@@ -57,9 +57,9 @@ local defaults <const> = {
 local function parseColorChannel(x)
     if type(x) == "number" then
         if math.type(x) == "integer" then
-            return x
+            return math.min(math.max(x, 0), 255)
         end
-        return math.floor(255.0 * x + 0.5)
+        return math.min(math.max(math.floor(255.0 * x + 0.5), 0), 255)
     end
     return 0
 end
@@ -547,7 +547,7 @@ dlg:button {
                 local rQuery <const> = (query["r"] or query[1]) or 0
                 local gQuery <const> = (query["g"] or query[2]) or 0
                 local bQuery <const> = (query["b"] or query[3]) or 0
-                local aQuery <const> = (query["a"] or query[4]) or 0
+                local aQuery <const> = (query["a"] or query[4]) or 255
 
                 local r8 <const> = parseColorChannel(rQuery)
                 local g8 <const> = parseColorChannel(gQuery)
@@ -625,6 +625,29 @@ dlg:button {
                 dlg:modify { id = "szhValue", visible = true }
                 dlg:modify { id = "szwValue", text = string.format("%d", w) }
                 dlg:modify { id = "szhValue", text = string.format("%d", h) }
+            elseif dataType == "INTEGER"
+                and (query["r"] and query["g"] and query["b"]) then
+                local rQuery <const> = query["r"]
+                local gQuery <const> = query["g"]
+                local bQuery <const> = query["b"]
+                local aQuery <const> = query["a"] or 255
+
+                local r8 <const> = parseColorChannel(rQuery)
+                local g8 <const> = parseColorChannel(gQuery)
+                local b8 <const> = parseColorChannel(bQuery)
+                local a8 <const> = parseColorChannel(aQuery)
+
+                local hex <const> = a8 << 0x18
+                    | b8 << 0x10
+                    | g8 << 0x08
+                    | r8
+
+                dlg:modify { id = "dataType", option = "INTEGER" }
+                dlg:modify { id = "intValue", visible = true }
+                dlg:modify { id = "hexLabel", visible = true }
+
+                dlg:modify { id = "intValue", text = string.format("%d", hex) }
+                dlg:modify { id = "hexLabel", text = string.format("0x%X", hex) }
             else
                 dlg:modify { id = "dataType", option = "STRING" }
                 dlg:modify { id = "stringValue", visible = true }
