@@ -1242,7 +1242,10 @@ dlg:button {
             g = g + 1
         end
 
-        -- Convert dictionary to a set.
+        -- Convert dictionary to a set. This doesn't use
+        -- Utilities.dictToSortedSet because the comparator given to
+        -- the table sort method below refers to the visited dictionary.
+
         ---@type integer[]
         local sortedTsIdcs <const> = {}
         for srcTsIdx, _ in pairs(visited) do
