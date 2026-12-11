@@ -1476,8 +1476,8 @@ end
 
 ---Trims left and right ends of a string that holds a file name. Assumes file
 ---name does not include file extension or directory. Replaces the characters
----'\\', '/', ':', '*', '?', '"', '<', '>', '|', '.', ''', '`' and '%' with an
----underscore, '_'.
+---'\\', '/', ':', '*', '?', '"', '<', '>', '|', '.', ''', '`', '$' and '%'
+---with an underscore, '_'.
 ---@param filename string file name
 ---@return string
 ---@nodiscard
@@ -1498,7 +1498,7 @@ function Utilities.validateFilename(filename)
             or char == '\"' or char == '\''
             or char == '“' or char == '”'
             or char == '‘' or char == '’'
-            or char == '%' then
+            or char == '%' or char == '$' then
             fileChars[i] = '_'
         end
     end
