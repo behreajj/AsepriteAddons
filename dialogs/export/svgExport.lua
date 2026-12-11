@@ -833,14 +833,15 @@ dlg:button {
             return
         end
 
-        local fileExt <const> = app.fs.fileExtension(filepath)
+        local fileSys <const> = app.fs
+        local fileExt <const> = fileSys.fileExtension(filepath)
         if string.lower(fileExt) ~= "svg" then
             app.alert { title = "Error", text = "Extension is not svg." }
             return
         end
 
-        local fpVerif <const> = app.fs.joinPath(app.fs.filePath(filepath),
-                Utilities.validateFilename(app.fs.fileTitle(filepath)))
+        local fpVerif <const> = fileSys.joinPath(fileSys.filePath(filepath),
+                Utilities.validateFilename(fileSys.fileTitle(filepath)))
             .. '.'
             .. fileExt
 
@@ -1297,7 +1298,7 @@ dlg:button {
             or ""
 
         local title <const> = Utilities.validateFilename(
-            app.fs.fileTitle(activeSprite.filename))
+            fileSys.fileTitle(activeSprite.filename))
         local ariaTitleId <const> = "ariaTitleId"
         local desc <const> = "A vectorized pixel art image."
         local ariaDescId <const> = "ariaDescId"
