@@ -31,6 +31,8 @@ false, then returns to the first frame after reaching the last.
 
 - `appendLayer`: Appends a new layer to the active parent, either sprite or group layer. The layer is appended to the top of the layer stack. If the active layer is a group, does *not* child the new layer to the group. The new layer becomes the active layer. 
 
+- `copyMerged`: Copies a merged layer image and selection to the clipboard. If there is no valid selection, flattens the image for the active layer and frame, then selects the image's pixels.
+
 - `cycleStackDown`: Moves a layer down the stack. Ignores background layers. If the layer is at the bottom of the stack and its parent does not contain a background layer, moves it to the top.
 
 - `cycleStackUp`: Moves a layer up the stack. Ignores background layers. If the layer is at the top of the stack and its parent does not contain a background layer, moves it to the bottom.
