@@ -840,7 +840,7 @@ dlg:button {
             return
         end
 
-        local fpVerif <const> = AseUtilities.validateFilepath(filepath)
+        local filePathVerif <const> = AseUtilities.validateFilepath(filepath)
 
         -- Unpack arguments.
         local frameTarget <const> = args.frameTarget
@@ -1329,7 +1329,7 @@ dlg:button {
             "\n</svg>"
         })
 
-        local file <const>, err <const> = io.open(fpVerif, "w")
+        local file <const>, err <const> = io.open(filePathVerif, "w")
         if file then
             file:write(svgStr)
             file:close()
