@@ -1775,8 +1775,8 @@ function AseUtilities.flatToImage(
     wDefault, hDefault)
     local isValid = false
     local image = nil
-    local xTl = 0
-    local yTl = 0
+    local xtl = 0
+    local ytl = 0
     local celOpacity = 255
     local zIndex = 0
 
@@ -1876,8 +1876,8 @@ function AseUtilities.flatToImage(
                     compSpec.colorSpace = colorSpace
 
                     image = Image(compSpec)
-                    xTl = xTlGroup
-                    yTl = yTlGroup
+                    xtl = xTlGroup
+                    ytl = yTlGroup
 
                     local isIndexed <const> = colorMode == ColorMode.INDEXED
 
@@ -1922,8 +1922,8 @@ function AseUtilities.flatToImage(
                 end
 
                 local celPos <const> = cel.position
-                xTl = celPos.x
-                yTl = celPos.y
+                xtl = celPos.x
+                ytl = celPos.y
 
                 celOpacity = cel.opacity
                 zIndex = cel.zIndex
@@ -1937,7 +1937,7 @@ function AseUtilities.flatToImage(
             colorMode, colorSpace, alphaIndex))
     end
 
-    return isValid, image, xTl, yTl, celOpacity, zIndex
+    return isValid, image, xtl, ytl, celOpacity, zIndex
 end
 
 ---Returns a copy of the source image that has been flipped and transposed.
