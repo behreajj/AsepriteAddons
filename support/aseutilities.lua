@@ -1765,8 +1765,8 @@ end
 ---@param hDefault? integer invalid image height
 ---@return boolean isValid
 ---@return Image image
----@return integer xTl
----@return integer yTl
+---@return integer xtl
+---@return integer ytl
 ---@return integer celOpacity
 ---@return integer zIndex
 function AseUtilities.flatToImage(
