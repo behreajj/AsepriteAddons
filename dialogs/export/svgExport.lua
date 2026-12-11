@@ -840,10 +840,7 @@ dlg:button {
             return
         end
 
-        local fpVerif <const> = fileSys.joinPath(fileSys.filePath(filepath),
-                Utilities.validateFilename(fileSys.fileTitle(filepath)))
-            .. '.'
-            .. fileExt
+        local fpVerif <const> = AseUtilities.validateFilepath(filepath)
 
         -- Unpack arguments.
         local frameTarget <const> = args.frameTarget
