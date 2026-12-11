@@ -1493,9 +1493,11 @@ function Utilities.validateFilename(filename)
         if char == '\\' or char == '`'
             or char == '/' or char == ':'
             or char == '*' or char == '?'
-            or char == '\"' or char == '\''
             or char == '<' or char == '>'
-            or char == '|' or char == '.' then
+            or char == '|' or char == '.'
+            or char == '\"' or char == '\''
+            or char == '“' or char == '”'
+            or char == '‘' or char == '’' then
             fileChars[i] = '_'
         end
     end
