@@ -2295,9 +2295,11 @@ function AseUtilities.getBytes(image)
     return Utilities.stringToByteArr(image.bytes)
 end
 
----Gets a selection from a sprite. Calls InvertMask command twice. Returns a
----copy of the selection, not a reference. If the selection is empty, then tries
----to return the cel bounds. If that is empty, then returns the sprite bounds.
+---Gets a selection from a sprite.
+---Calls MoveMask command with 0 quantity.
+---Returns a copy of the selection, not a reference.
+---If the selection is empty, then tries to return the cel bounds.
+---If that is empty, then returns the sprite bounds.
 ---Returns true if a selection was found. Returns false if a default selection
 ---was created from either a cel or sprite.
 ---@param sprite Sprite sprite
